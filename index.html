@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Photo Booth 🎉 – Static</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Photo Booth <span aria-hidden>🎉</span></div>
+      <div class="tag">Web tĩnh – không lưu dữ liệu người dùng</div>
+    </header>
+
+    <div class="toolbar">
+      <label class="btn" title="Tải ảnh" id="btnUploadLabel">📁 Tải ảnh<input id="fileInput" type="file" accept="image/*"></label>
+      <button id="btnConfetti" class="btn" title="Bắn confetti">✨ Bắn confetti</button>
+      <button id="btnSave" class="btn" title="Lưu ảnh">💾 Lưu ảnh</button>
+      <button id="btnUndo" class="btn-secondary">↶ Hoàn tác</button>
+      <button id="btnRedo" class="btn-secondary">↷ Làm lại</button>
+      <button id="btnDelete" class="btn-secondary" title="Xóa sticker">🗑️ Xóa</button>
+    </div>
+
+    <div class="app">
+      <section class="stage-wrap" id="stageWrap">
+        <canvas id="stage" class="stage" width="1280" height="720" aria-label="Sân khấu ảnh"></canvas>
+        <canvas id="fx" class="fx-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+        <div class="hint" id="hint"><div class="hint-badge">Nhấn <strong>"Tải ảnh"</strong> để bắt đầu hoặc kéo hình vào đây</div></div>
+      </section>
+
+      <aside>
+        <div class="h6">Stickers</div>
+        <div class="sticker-tabs" id="stickerTabs"></div>
+        <div class="stickers-container">
+            <div class="stickers" id="stickerBar"></div>
+        </div>
+
+        <div class="h6">Tùy chỉnh</div>
+        <div class="control">
+          <label><span>Kích thước sticker</span> <span id="sizeOut">100</span></label>
+          <input type="range" id="size" min="24" max="280" value="100">
+        </div>
+        <div class="control">
+          <label><span>Độ nghiêng (deg)</span> <span id="rotOut">0</span></label>
+          <input type="range" id="rot" min="-180" max="180" value="0">
+        </div>
+
+        <div class="h6">Thêm chữ</div>
+        <div class="text-add-controls">
+          <div class="text-add-input">
+            <input id="textInput" placeholder="Nhập chữ... (Enter để thêm)">
+            <button id="btnAddText" class="btn">➕</button>
+          </div>
+          <div class="text-options">
+            <label for="textColor">Màu sắc:</label>
+            <input type="color" id="textColor" value="#000000">
+            <label for="fontFamily">Phông chữ:</label>
+            <select id="fontFamily">
+              <option value="Arial">Arial</option>
+              <option value="Helvetica">Helvetica</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Georgia">Georgia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control" style="margin-top:14px">
+          <label><span>Mẹo</span></label>
+          <div style="font-size:13px;color:#666;line-height:1.45">
+            Kéo thả sticker để đặt. Chọn sticker rồi điều chỉnh bằng thanh trượt. <br>
+            <span class="kbd">Delete</span> xoá, <span class="kbd">Ctrl/⌘+Z</span> hoàn tác, <span class="kbd">Ctrl/⌘+Y</span> làm lại, <span class="kbd">←↑→↓</span> di chuyển.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Photo Booth Dui Dui — Copyright by <strong>Minh Quân</strong> ❤️</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
