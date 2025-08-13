@@ -37,7 +37,7 @@ const EMOJI_CATEGORIES = {
 };
 let currentCategory = Object.keys(EMOJI_CATEGORIES)[0];
 
-let bgImage = null; // Image object
+let bgImage = null;
 let dpr = Math.max(devicePixelRatio || 1, 1);
 let state = { items: [], selectedId: null };
 let hist = { stack: [], idx: -1 };
@@ -56,7 +56,7 @@ function updateUndoRedo(){ btnUndo.disabled = !(hist.idx>0); btnRedo.disabled = 
 
 function setCanvasSize(){
   const r = wrap.getBoundingClientRect();
-  const w = r.width - 32; // padding inside wrap
+  const w = r.width - 32;
   const h = Math.max(420, w*9/16);
   [stage, fx].forEach(c=>{ c.style.width = w+'px'; c.style.height = h+'px'; c.width = Math.floor(w*dpr); c.height = Math.floor(h*dpr); });
   draw();
@@ -125,14 +125,12 @@ function drawItems(){
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     
-    // Set font based on item kind
     const fontStyle = (it.kind === 'text' && it.font) ? it.font : 'system-ui, Apple Color Emoji, Segoe UI Emoji';
     ctx.font = `${Math.round(it.size)}px ${fontStyle}`;
     
     if(it.kind==='emoji'){
       ctx.fillText(it.emoji, 0, 0);
     }else{
-      // Set color for text items
       ctx.fillStyle = it.color || '#111';
       ctx.shadowColor = 'rgba(0,0,0,.08)';
       ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
@@ -149,7 +147,6 @@ function drawItems(){
 }
 function draw(){ clearCanvas(); drawBG(); drawItems(); }
 
-// approximate bounding box for hit-test
 function approxItemBox(it){
   const h = it.size;
   let w = h;
@@ -175,8 +172,11 @@ function hitTest(x,y){
 }
 
 // ======= Pointer interaction (mouse + touch via Pointer Events) =======
-let dragging = null; let dragOffX=0, dragOffY=0;
+let dragging = null; 
+let dragOffX=0, dragOffY=0;
+
 stage.addEventListener('pointerdown', e=>{
+  e.preventDefault();
   const pt = toCanvasPoint(e);
   const hit = hitTest(pt.x, pt.y);
   if(hit){
@@ -187,22 +187,21 @@ stage.addEventListener('pointerdown', e=>{
     pushHistory();
     draw();
     syncUI();
-    
-    // Ngăn chặn cuộn trang trên thiết bị di động
-    e.preventDefault();
   }
 });
-window.addEventListener('pointermove', e=>{
+
+stage.addEventListener('pointermove', e=>{
   if(!dragging) return;
+  e.preventDefault();
   const pt = toCanvasPoint(e);
   dragging.x = pt.x - dragOffX;
   dragging.y = pt.y - dragOffY;
   draw();
-  
-  // Ngăn chặn cuộn trang trong khi kéo
-  e.preventDefault();
 });
-window.addEventListener('pointerup', ()=>{ dragging=null; });
+
+stage.addEventListener('pointerup', ()=>{ 
+    dragging=null;
+});
 
 function toCanvasPoint(e){
   const r = stage.getBoundingClientRect();
@@ -224,7 +223,6 @@ function syncUI(){
     rotOut.textContent=rotRange.value;
   }
   
-  // Hiển thị và cập nhật màu sắc, phông chữ cho text
   const isTextSelected = s && s.kind === 'text';
   textColorInput.disabled = !isTextSelected;
   fontFamilySelect.disabled = !isTextSelected;
@@ -234,7 +232,6 @@ function syncUI(){
   }
 }
 
-// Thêm listeners cho màu sắc và phông chữ
 textColorInput.addEventListener('change', () => {
     const s = getSelected();
     if (s && s.kind === 'text') {
@@ -251,7 +248,6 @@ fontFamilySelect.addEventListener('change', () => {
         draw();
     }
 });
-
 
 // ======= Stickers toolbar =======
 function renderStickerBar(category){
