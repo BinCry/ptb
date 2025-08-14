@@ -319,6 +319,10 @@ function burstConfetti(){
   }));
   let t=0; const timer = setInterval(()=>{
     t++; fxc.clearRect(0,0,fx.width,fx.height);
+    
+    // Đặt màu cho confetti
+    fxc.fillStyle = '#ff6aa2';
+    
     particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.3; p.life--; fxc.beginPath(); fxc.arc(p.x,p.y,p.r,0,Math.PI*2); fxc.fill(); });
     if(t>90){ clearInterval(timer); fxc.clearRect(0,0,fx.width,fx.height); }
   }, 16);
